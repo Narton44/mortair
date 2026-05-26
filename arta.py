@@ -8,7 +8,7 @@ root.geometry('800x400')
 root.resizable(0, 0)
 root['bg'] = 'green'
 root.iconbitmap('mortar_81.ico')
-
+#------------------------------
 
 # ----------------------------- Фрэймы ---------------------------------
 pgz_frame = Frame(root, width=400 ,height=350, bg='dark green')
@@ -23,39 +23,39 @@ result_frame.grid(row=1, column=0, columnspan=2)
 
 # ----------------------Прямая геодезическая задача----------------------
 
-label_title_pgz = Label(pgz_frame, text='Прямая геодезическая задача', font=(None, 10, "bold"), width=46, height=1)
+label_title_pgz = Label(pgz_frame, text='Прямая геодезическая задача', font=(None, 10, "bold"), width=46, height=1, bg='dark green')
 label_title_pgz.place(x=10,y=6)
 
-label_x = Label(pgz_frame, text='Х позиции', width=11,)
+label_x = Label(pgz_frame, text='Х позиции', width=17)
 label_x.place(x=10,y=50)
 
 position_x = Entry(pgz_frame)
 position_x.insert(0,'0')
-position_x.place(x=10,y=70)
+position_x.place(x=135,y=50)
 
 
-label_y = Label(pgz_frame, text='Y позиции', width=11,)
-label_y.place(x=10,y=97)
+label_y = Label(pgz_frame, text='Y позиции', width=17,)
+label_y.place(x=10,y=98)
 
 position_y = Entry(pgz_frame)
 position_y.insert(0,'0')
-position_y.place(x=10,y=115)
+position_y.place(x=135,y=98)
 
 
-label_d = Label(pgz_frame, text='Дистанция', width=11,)
+label_d = Label(pgz_frame, text='Дистанция', width=17,)
 label_d.place(x=10,y=140)
 
 distance = Entry(pgz_frame)
 distance.insert(0,'2150')
-distance.place(x=10,y=160)
+distance.place(x=135,y=141)
 
 
-label_angle = Label(pgz_frame, text='Дирекц. угол', width=11)
+label_angle = Label(pgz_frame, text='Дирекц. угол', width=17)
 label_angle.place(x=10,y=185)
 
 dir_angle = Entry(pgz_frame)
 dir_angle.insert(0,'1532')
-dir_angle.place(x=10,y=205)
+dir_angle.place(x=135,y=185)
 
 
 label_aim_coords = Label(result_frame, text=' ', font=(None, 10, "bold"), width=46, height=2)
@@ -88,10 +88,10 @@ btn.place(x=10,y=230)
 
 # # ----------------------Обратная геодезическая задача----------------------
 
-label_title_ogz = Label(ogz_frame, text='Обратная геодезическая задача', font=(None, 10, "bold"), width=46, height=1)
+label_title_ogz = Label(ogz_frame, text='Обратная геодезическая задача', font=(None, 10, "bold"), width=46, height=1, bg='green')
 label_title_ogz.place(x=10,y=6)
 
-label_firepoint_x = Label(ogz_frame, text='Х позиции', width=11,)
+label_firepoint_x = Label(ogz_frame, text='Х позиции', width=17,)
 label_firepoint_x.place(x=10,y=50)
 
 entry_firepoint_x = Entry(ogz_frame)
@@ -99,7 +99,7 @@ entry_firepoint_x.insert(0,'0')
 entry_firepoint_x.place(x=10,y=70)
 
 
-label_firepoint_y = Label(ogz_frame, text='Y позиции', width=11)
+label_firepoint_y = Label(ogz_frame, text='Y позиции', width=17)
 label_firepoint_y.place(x=10,y=97)
 
 entry_firepoint_y = Entry(ogz_frame)
@@ -107,7 +107,7 @@ entry_firepoint_y.insert(0,'0')
 entry_firepoint_y.place(x=10,y=115)
 
 
-label_aim_x = Label(ogz_frame, text='Х цели', width=11,)
+label_aim_x = Label(ogz_frame, text='Х цели', width=17,)
 label_aim_x.place(x=10,y=140)
 
 entry_aim_x = Entry(ogz_frame)
@@ -115,7 +115,7 @@ entry_aim_x.insert(0,'400')
 entry_aim_x.place(x=10,y=160)
 
 
-label_aim_y = Label(ogz_frame, text='Y цели', width=11,)
+label_aim_y = Label(ogz_frame, text='Y цели', width=17,)
 label_aim_y.place(x=10,y=185)
 
 entry_aim_y = Entry(ogz_frame)
