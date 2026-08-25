@@ -12,14 +12,14 @@ def fact_search(i):
 def square_equation_solve(a,b,c):
     disc = b**2 - 4*a*c
     if disc > 0:
-        x_1 = ((-1) * b + math.sqrt(disc)) / 2 * a
-        x_2 = ((-1) * b - math.sqrt(disc)) / 2 * a
-        return x_1, x_2
+        x_1 = ((-1) * b + root_search(disc)) / 2 * a
+        x_2 = ((-1) * b - root_search(disc)) / 2 * a
+        return f'x_1 = {x_1}\nx_2 = {x_2}'
     elif disc == 0:
         x_1 = ((-1) * b) / 2 * a
-        return x_1
+        return f'single x = {x_1}'
     else:
-        print('The equation has no roots')
+        return 'The equation has no roots'
 
 def graph_draw():
     pass
@@ -43,14 +43,14 @@ def main():
             return False
         elif action == '1':
             i = int(input("enter the number: "))
-            print('square root = ',root_search(i))
+            print('square root = ', root_search(i))
         elif action == '2':
             i = int(input("enter the number: "))
-            print('factorial = ',fact_search(i))
+            print('factorial = ', fact_search(i))
         elif action == '3':
-            a = int(input("enter the a from equation: "))
-            b = int(input("enter the b from equation: "))
-            c = int(input("enter the c from equation: "))
+            a = int(input("enter the 'a' from equation: "))
+            b = int(input("enter the 'b' from equation: "))
+            c = int(input("enter the 'c' from equation: "))
             print(square_equation_solve(a,b,c))
         else:
             print("enter correct number")

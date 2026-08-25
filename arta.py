@@ -111,7 +111,7 @@ label_aim_x = Label(ogz_frame, text='Х цели', width=17,)
 label_aim_x.place(x=10,y=140)
 
 entry_aim_x = Entry(ogz_frame)
-entry_aim_x.insert(0,'400')
+entry_aim_x.insert(0,'0.1')
 entry_aim_x.place(x=10,y=160)
 
 
@@ -119,7 +119,7 @@ label_aim_y = Label(ogz_frame, text='Y цели', width=17,)
 label_aim_y.place(x=10,y=185)
 
 entry_aim_y = Entry(ogz_frame)
-entry_aim_y.insert(0,'400')
+entry_aim_y.insert(0,'300')
 entry_aim_y.place(x=10,y=205)
 
 
@@ -134,20 +134,21 @@ def find_angle_and_distance(): # сам метод расчета дирекци
     
     dist = round(math.sqrt(delta_x**2 + delta_y**2),2)
 
-    rhumb = math.atan(delta_y / delta_x)
+   
+    rhumb = abs((math.atan(delta_y / delta_x) * 180 / math.pi))
 
     if delta_x > 0 and delta_y > 0:
-        dir_ang = math.radians(rhumb)*180/math.pi
+        dir_ang = round((rhumb * 6000 / 360)/100, 2)
     elif delta_x < 0 and delta_y > 0:
-        dir_ang = math.radians(180 - rhumb)*180/math.pi
+        dir_ang = round(((180 - rhumb) * 6000 / 360)/100, 2)
     elif delta_x < 0 and delta_y < 0:
-        dir_ang = math.radians(180 + rhumb)*180/math.pi
+        dir_ang = round(((180 + rhumb) * 6000 / 360)/100, 2)
     elif delta_x > 0 and delta_y < 0:
-        dir_ang = math.radians(360 - rhumb)*180/math.pi
+        dir_ang = round(((360 - rhumb) * 6000 / 360)/100, 2)
 
 
-    label_angle_and_distance.configure(text=f'Дирекционный угол: {dir_ang}\nДистанция: {dist}')
-    print(rhumb)
+    label_angle_and_distance.configure(text=f'Дистанция: {dist}\nДирекционный угол: {str(dir_ang)[:2]}-{str(dir_ang)[3:]}')
+
 btn = Button( # кнопка запуска расчета дирекционного угла и дистанции до цели
     ogz_frame,
     text='Рассчитать дирекционный угол и дистанцию',
